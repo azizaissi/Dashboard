@@ -1,0 +1,31 @@
+<div class="page-container">
+  <app-navigation-bar></app-navigation-bar>
+  <div class="content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Agent Dashboard</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="dashboardForm" (ngSubmit)="onSubmit()">
+          <div class="form-group mb-3">
+            <mat-label>Date From <span class="text-danger">*</span></mat-label>
+            <input type="date" class="form-control" id="dateFrom" formControlName="dateFrom" required>
+          </div>
+          <div class="form-group mb-3">
+            <mat-label>Date To <span class="text-danger">*</span></mat-label>
+            <input type="date" class="form-control" id="dateTo" formControlName="dateTo" required>
+          </div>
+          <button mat-raised-button color="primary" type="submit">Filter</button>
+        </form>
+
+        <div *ngIf="dashboardData">
+          <h3>Financial Overview</h3>
+          <p>Final Balance: {{ dashboardData.finalBalance | currency }}</p>
+          <p>Real Cash Balance: {{ dashboardData.realCashBalance | currency }}</p>
+          <p>Difference: {{ dashboardData.difference | currency }}</p>
+        </div>
+        <p *ngIf="error" class="error">{{ error }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

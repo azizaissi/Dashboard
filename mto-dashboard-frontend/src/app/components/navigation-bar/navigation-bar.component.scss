@@ -1,0 +1,46 @@
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #f4f4f4;
+  border-right: 1px solid #ddd;
+  padding: 16px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+
+  mat-list-item {
+    margin-bottom: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    &.active {
+      background-color: rgba(0, 0, 0, 0.2);
+      font-weight: bold;
+    }
+
+    mat-icon {
+      margin-right: 16px;
+    }
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .logout {
+    color: #d32f2f;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-list {
+    width: 200px;
+  }
+}

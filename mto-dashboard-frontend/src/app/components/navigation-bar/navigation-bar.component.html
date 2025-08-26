@@ -1,0 +1,40 @@
+<mat-nav-list class="nav-list">
+  <ng-container *ngIf="role === 'ROLE_ADMIN'">
+    <a mat-list-item routerLink="/dashboard/admin" routerLinkActive="active">
+      <mat-icon>dashboard</mat-icon> Admin Dashboard
+    </a>
+    <a mat-list-item routerLink="/agency/create" routerLinkActive="active">
+      <mat-icon>add_business</mat-icon> Create Agency
+    </a>
+    <a mat-list-item routerLink="/declarations/list" routerLinkActive="active">
+      <mat-icon>list_alt</mat-icon> Declarations List
+    </a>
+    <a mat-list-item routerLink="/bank/deposit" routerLinkActive="active">
+      <mat-icon>account_balance_wallet</mat-icon> Bank Deposit
+    </a>
+    <a mat-list-item routerLink="/bank/expense" routerLinkActive="active">
+      <mat-icon>money_off</mat-icon> Bank Expense
+    </a>
+    <a mat-list-item routerLink="/bank/withdrawal" routerLinkActive="active">
+      <mat-icon>payment</mat-icon> Bank Withdrawal
+    </a>
+    <a mat-list-item routerLink="/commission/invoice" routerLinkActive="active">
+      <mat-icon>receipt_long</mat-icon> Commission Invoice
+    </a>
+  </ng-container>
+  <ng-container *ngIf="role === 'ROLE_AGENT'">
+    <a mat-list-item routerLink="/dashboard/agent" routerLinkActive="active">
+      <mat-icon>dashboard</mat-icon> Agent Dashboard
+    </a>
+    <a mat-list-item routerLink="/operation/declare" routerLinkActive="active">
+      <mat-icon>edit_note</mat-icon> Declare Operation
+    </a>
+    <a mat-list-item routerLink="/declarations/list" routerLinkActive="active">
+      <mat-icon>list_alt</mat-icon> Declarations List
+    </a>
+  </ng-container>
+  <div class="spacer"></div>
+  <a mat-list-item (click)="logout()" class="logout">
+    <mat-icon>logout</mat-icon> Logout
+  </a>
+</mat-nav-list>

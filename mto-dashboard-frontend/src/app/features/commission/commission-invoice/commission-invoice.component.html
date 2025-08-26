@@ -1,0 +1,59 @@
+<div class="page-container">
+  <app-navigation-bar></app-navigation-bar>
+  <div class="content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Commission Invoice</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="invoiceForm" (ngSubmit)="onSubmit()">
+          <mat-form-field>
+            <mat-label>Date From</mat-label>
+            <input matInput [matDatepicker]="pickerFrom" formControlName="dateFrom">
+            <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+            <mat-datepicker #pickerFrom></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Date To</mat-label>
+            <input matInput [matDatepicker]="pickerTo" formControlName="dateTo">
+            <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+            <mat-datepicker #pickerTo></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Agency ID</mat-label>
+            <input matInput formControlName="agency" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>User ID</mat-label>
+            <input matInput formControlName="user" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Service</mat-label>
+            <mat-select formControlName="service">
+              <mat-option value="western_union">Western Union</mat-option>
+              <mat-option value="cash_express">Cash Express</mat-option>
+              <mat-option value="ram">RAM</mat-option>
+              <mat-option value="cash_express_return">Cash Express Return</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit">Load Invoice</button>
+        </form>
+
+        <mat-table [dataSource]="commissions">
+          <ng-container matColumnDef="service">
+            <mat-header-cell *matHeaderCellDef>Service</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.service }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="commission">
+            <mat-header-cell *matHeaderCellDef>Commission</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.commission | currency }}</mat-cell>
+          </ng-container>
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+        <p *ngIf="commissions.length === 0 && !error" class="info">No commissions found for the selected filters.</p>
+        <p *ngIf="error" class="error">{{ error }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

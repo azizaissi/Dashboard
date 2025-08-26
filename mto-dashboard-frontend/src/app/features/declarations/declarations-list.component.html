@@ -1,0 +1,69 @@
+<div class="page-container">
+  <app-navigation-bar></app-navigation-bar>
+  <div class="content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Declarations List</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="listForm" (ngSubmit)="onSubmit()">
+          <div class="form-group mb-3">
+            <mat-label>Date From <span class="text-danger">*</span></mat-label>
+            <input type="date" class="form-control" id="dateFrom" formControlName="dateFrom" required>
+          </div>
+          <div class="form-group mb-3">
+            <mat-label>Date To <span class="text-danger">*</span></mat-label>
+            <input type="date" class="form-control" id="dateTo" formControlName="dateTo" required>
+          </div>
+          <mat-form-field *ngIf="isAdmin">
+            <mat-label>Agency ID</mat-label>
+            <input matInput formControlName="agency" type="number">
+          </mat-form-field>
+          <mat-form-field *ngIf="isAdmin">
+            <mat-label>User ID</mat-label>
+            <input matInput formControlName="user" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Type</mat-label>
+            <input matInput formControlName="type">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Service</mat-label>
+            <input matInput formControlName="service">
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit">Filter</button>
+        </form>
+
+        <mat-table [dataSource]="declarations">
+          <ng-container matColumnDef="id">
+            <mat-header-cell *matHeaderCellDef>ID</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.id }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="createdAt">
+            <mat-header-cell *matHeaderCellDef>Created At</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.createdAt | date }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="startingBalance">
+            <mat-header-cell *matHeaderCellDef>Starting Balance</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.startingBalance | currency }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="cashExpense">
+            <mat-header-cell *matHeaderCellDef>Cash Expense</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.cashExpense | currency }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="type">
+            <mat-header-cell *matHeaderCellDef>Type</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.type }}</mat-cell>
+          </ng-container>
+          <ng-container matColumnDef="serviceType">
+            <mat-header-cell *matHeaderCellDef>Service Type</mat-header-cell>
+            <mat-cell *matCellDef="let element">{{ element.serviceType }}</mat-cell>
+          </ng-container>
+          <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+        <p *ngIf="error" class="error">{{ error }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

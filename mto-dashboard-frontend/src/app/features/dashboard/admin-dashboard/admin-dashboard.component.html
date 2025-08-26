@@ -1,0 +1,103 @@
+<div class="page-container">
+  <app-navigation-bar></app-navigation-bar>
+  <div class="content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Admin Dashboard</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="dashboardForm" (ngSubmit)="onSubmit()">
+          <mat-form-field>
+            <mat-label>Date From</mat-label>
+            <input matInput [matDatepicker]="pickerFrom" formControlName="dateFrom">
+            <mat-datepicker-toggle matSuffix [for]="pickerFrom"></mat-datepicker-toggle>
+            <mat-datepicker #pickerFrom></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Date To</mat-label>
+            <input matInput [matDatepicker]="pickerTo" formControlName="dateTo">
+            <mat-datepicker-toggle matSuffix [for]="pickerTo"></mat-datepicker-toggle>
+            <mat-datepicker #pickerTo></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Agency ID</mat-label>
+            <input matInput formControlName="agencyId" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>User ID</mat-label>
+            <input matInput formControlName="userId" type="number">
+          </mat-form-field>
+          <button mat-raised-button color="primary" type="submit">Filter</button>
+        </form>
+
+        <div *ngIf="dashboardData">
+          <h3>Financial Overview</h3>
+          <p>Global Balance: {{ dashboardData.globalBalance | currency }}</p>
+          <p>Bank Balance: {{ dashboardData.bankBalance | currency }}</p>
+          <p>Profit: {{ dashboardData.profit | currency }}</p>
+          <p>Capital: {{ dashboardData.capital | currency }}</p>
+
+          <h3>Cash Balance</h3>
+          <p>Global Cash Balance: {{ dashboardData.cashBalance.global | currency }}</p>
+          <mat-table [dataSource]="dashboardData.cashBalance.perAgency" *ngIf="dashboardData.cashBalance.perAgency.length">
+            <ng-container matColumnDef="agencyId">
+              <mat-header-cell *matHeaderCellDef>Agency ID</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.agencyId }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="name">
+              <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.name }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="cashBalance">
+              <mat-header-cell *matHeaderCellDef>Cash Balance</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.cashBalance | currency }}</mat-cell>
+            </ng-container>
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          </mat-table>
+
+          <h3>Cash Expenses</h3>
+          <mat-table [dataSource]="dashboardData.cashExpenses" *ngIf="dashboardData.cashExpenses.length">
+            <ng-container matColumnDef="date">
+              <mat-header-cell *matHeaderCellDef>Date</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.date | date }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="agencyId">
+              <mat-header-cell *matHeaderCellDef>Agency ID</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.agencyId }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <mat-header-cell *matHeaderCellDef>Amount</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.amount | currency }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="description">
+              <mat-header-cell *matHeaderCellDef>Description</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.description }}</mat-cell>
+            </ng-container>
+            <mat-header-row *matHeaderRowDef="expenseColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: expenseColumns;"></mat-row>
+          </mat-table>
+
+          <h3>Bank Expenses</h3>
+          <mat-table [dataSource]="dashboardData.bankExpenses" *ngIf="dashboardData.bankExpenses.length">
+            <ng-container matColumnDef="date">
+              <mat-header-cell *matHeaderCellDef>Date</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.date | date }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <mat-header-cell *matHeaderCellDef>Amount</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.amount | currency }}</mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="description">
+              <mat-header-cell *matHeaderCellDef>Description</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.description }}</mat-cell>
+            </ng-container>
+            <mat-header-row *matHeaderRowDef="expenseColumns.slice(0, -1)"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: expenseColumns.slice(0, -1);"></mat-row>
+          </mat-table>
+        </div>
+        <p *ngIf="error" class="error">{{ error }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="login-container">
+  <img src="assets/images/company.png" alt="Company Logo" class="company-logo">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title class="title">Welcome Back</mat-card-title>
+      <mat-card-subtitle class="subtitle">Sign in to your Dashboard</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" required placeholder="Enter your email" aria-label="Email address">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" required placeholder="Enter your password" aria-label="Password">
+          <mat-icon matPrefix>lock</mat-icon>
+          <mat-icon matSuffix (click)="hidePassword = !hidePassword">{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">Password is required</mat-error>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" class="login-button" [disabled]="loginForm.invalid">Sign In</button>
+        <p *ngIf="error" class="error">{{ error }}</p>
+      </form>
+    </mat-card-content>
+    <mat-card-actions class="actions">
+      <a mat-button color="accent" href="/forgot-password">Forgot Password?</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

@@ -1,0 +1,96 @@
+<div class="page-container">
+  <app-navigation-bar></app-navigation-bar>
+  <div class="content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Declare Operation</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="operationForm" (ngSubmit)="onSubmit()">
+          <mat-form-field>
+            <mat-label>Amount</mat-label>
+            <input matInput formControlName="amount" type="number" required>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Label</mat-label>
+            <input matInput formControlName="label" type="text" required>
+          </mat-form-field>
+          <div class="form-group">
+            <label for="serviceType">Service Type</label>
+            <select class="form-select" id="serviceType" formControlName="serviceType" required>
+              <option *ngFor="let svc of servicesList" [value]="svc">{{ svc | titlecase }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="operationType">Operation Type</label>
+            <select class="form-select" id="operationType" formControlName="operationType" required>
+              <option *ngFor="let type of operationTypes" [value]="type">{{ type | titlecase }}</option>
+            </select>
+          </div>
+          <mat-form-field>
+            <mat-label>Starting Balance</mat-label>
+            <input matInput formControlName="startingBalance" type="number" required>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Bank Funding</mat-label>
+            <input matInput formControlName="bankFunding" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Associate Funding</mat-label>
+            <input matInput formControlName="associateFunding" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Other Funding</mat-label>
+            <input matInput formControlName="otherFunding" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Fund Collection</mat-label>
+            <input matInput formControlName="fundCollection" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Secondary Cash Pickup</mat-label>
+            <input matInput formControlName="secondaryCashPickup" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Cash Expense</mat-label>
+            <input matInput formControlName="cashExpense" type="number">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Total Commission</mat-label>
+            <input matInput formControlName="commission" type="number">
+          </mat-form-field>
+
+          <div formArrayName="services">
+            <h3>Services</h3>
+            <div *ngFor="let service of services.controls; let i = index" [formGroupName]="i">
+              <div class="form-group">
+                <label for="service-{{i}}">Service</label>
+                <select class="form-select" id="service-{{i}}" formControlName="service" required>
+                  <option *ngFor="let svc of servicesList" [value]="svc">{{ svc | titlecase }}</option>
+                </select>
+              </div>
+              <mat-form-field>
+                <mat-label>Encashment</mat-label>
+                <input matInput formControlName="encashment" type="number">
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Disbursement</mat-label>
+                <input matInput formControlName="disbursement" type="number">
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Commission</mat-label>
+                <input matInput formControlName="commission" type="number">
+              </mat-form-field>
+              <button mat-icon-button (click)="removeService(i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+          <button mat-raised-button color="accent" type="button" (click)="addService()">Add Service</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="operationForm.invalid">Declare</button>
+          <p *ngIf="error" class="error">{{ error }}</p>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
